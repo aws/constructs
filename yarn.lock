@@ -4984,8 +4984,8 @@ __metadata:
   linkType: hard
 
 "jsii-rosetta@npm:6.0.x":
-  version: 6.0.27
-  resolution: "jsii-rosetta@npm:6.0.27"
+  version: 6.0.28
+  resolution: "jsii-rosetta@npm:6.0.28"
   dependencies:
     "@jsii/check-node": "npm:^1.143.0"
     "@jsii/spec": "npm:^1.143.0"
@@ -5002,7 +5002,7 @@ __metadata:
     yargs: "npm:^17.7.3"
   bin:
     jsii-rosetta: bin/jsii-rosetta
-  checksum: 10c0/62996ec7c5d6400cdc2aa8639f498fe05fa4cbbe2cb9e92da80b6602858c6777a3622d7b6bf7d13fbbfd69329b952af79d25bcebf7277e387e84aefe5d4a3896
+  checksum: 10c0/6601e98c10401c6e5353a794aaf8aa4f5772124e002c721943af08461ffe2b157d5531188c4c4b94e91d3cb25138941e9f3fff118315fd0d34cf15d968fa2046
   languageName: node
   linkType: hard
 
