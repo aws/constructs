@@ -703,6 +703,48 @@ test('tryRemoveChild()', () => {
   expect(root.node.children.length).toBe(1);
 });
 
+test('ids that match Object.prototype property names are ordinary child ids', () => {
+  const names = ['toString', 'constructor', 'hasOwnProperty', 'valueOf', '__proto__'];
+
+  // a scope with no children yet
+  const root = new Root();
+  for (const name of names) {
+    expect(root.node.tryFindChild(name)).toBeUndefined();
+    const child = new Construct(root, name);
+    expect(root.node.tryFindChild(name)).toBe(child);
+    expect(root.node.findChild(name)).toBe(child);
+  }
+  expect(root.node.children.map(c => c.node.id)).toEqual(names);
+  expect(() => new Construct(root, 'toString')).toThrow(/There is already a Construct with name 'toString'/);
+
+  // a scope that already has an unrelated child
+  const parent = new Root();
+  new Construct(parent, 'child');
+  for (const name of names) {
+    expect(parent.node.tryFindChild(name)).toBeUndefined();
+    expect(() => parent.node.findChild(name)).toThrow(`No child with id: '${name}'`);
+    expect(parent.node.tryRemoveChild(name)).toBe(false);
+  }
+  expect(parent.node.children.length).toBe(1);
+});
+
+test('context keys that match Object.prototype property names are not inherited', () => {
+  const root = new Root();
+  root.node.setContext('k', 'v');
+
+  for (const key of ['toString', 'constructor', 'hasOwnProperty', '__proto__']) {
+    expect(root.node.tryGetContext(key)).toBeUndefined();
+    expect(() => root.node.getContext(key)).toThrow(`No context value present for ${key} key`);
+  }
+
+  const withKeys = new Root();
+  withKeys.node.setContext('toString', 'a');
+  withKeys.node.setContext('constructor', 'b');
+  const child = new Construct(withKeys, 'child');
+  expect(child.node.tryGetContext('toString')).toBe('a');
+  expect(child.node.getContext('constructor')).toBe('b');
+});
+
 test('toString()', () => {
   // GIVEN
   const root = new Root();
