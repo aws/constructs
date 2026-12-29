@@ -253,7 +253,9 @@ export class Node {
       throw new Error('Cannot set context after children have been added: ' + names.join(','));
     }
     if (!this._context) {
-      this._context = {};
+      // null prototype, so keys such as "toString" or "constructor" are not
+      // mistaken for inherited properties
+      this._context = Object.create(null) as { [key: string]: any };
     }
     this._context[key] = value;
   }
@@ -521,7 +523,9 @@ export class Node {
     }
 
     if (!this._children) {
-      this._children = {};
+      // null prototype, so ids such as "toString" or "constructor" are not
+      // mistaken for inherited properties
+      this._children = Object.create(null) as { [id: string]: IConstruct };
     }
 
     if (this._children[childName]) {
